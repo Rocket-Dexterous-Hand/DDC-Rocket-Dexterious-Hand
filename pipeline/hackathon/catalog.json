@@ -1,0 +1,8 @@
+{
+  "laptop": ["打开的笔记本电脑", "an open slim silver laptop with a dark blue screen and visible keyboard", 0.34, 0.235, 0.215],
+  "mouse": ["无线鼠标", "a charcoal wireless computer mouse with a scroll wheel", 0.065, 0.105, 0.039],
+  "notebook": ["纸质笔记本", "a closed teal hardcover paper notebook with an orange elastic strap", 0.145, 0.21, 0.018],
+  "bottle": ["水瓶", "a cobalt blue insulated reusable water bottle with its screw cap on", 0.075, 0.075, 0.23],
+  "headphones": ["头戴耳机", "a pair of black and orange over-ear headphones lying naturally flat on a desk", 0.185, 0.18, 0.075],
+  "devboard": ["开发板", "a single rectangular green microcontroller development board with black chips and silver USB socket resting flat", 0.095, 0.065, 0.018]
+}
