@@ -1,0 +1,6 @@
+__pycache__/
+Log/
+gemini336l-test-*/
+rsi-report.json
+rsi-hardware.json
+rsi-ci.json
