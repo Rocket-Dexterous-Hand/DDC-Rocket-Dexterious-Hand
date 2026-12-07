@@ -1,0 +1,5 @@
+/mavros:
+  ros__parameters:
+    fcu_url: "serial:///dev/ttyS1:921600"
+    target_system_id: 1
+    target_component_id: 1

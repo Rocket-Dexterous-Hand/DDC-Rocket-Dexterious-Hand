@@ -1,0 +1,85 @@
+{
+  "bench_safety_qualified": false,
+  "coordinate_convention": "world_z_up_mavlink_ned_vz_down",
+  "crc_valid_records": 3087,
+  "duration_s": 22.000000000003904,
+  "errors": [],
+  "final_altitude_m": -6.612803496336417e-05,
+  "first_contact": {
+    "contact_force_n": 5.369823891282418,
+    "impact_speed_mps": 0.030125378256531037,
+    "monotonic_ns": 16450000000,
+    "pre_contact_vertical_speed_z_mps": -0.030125378256531037,
+    "time_s": 15.449999999996876,
+    "truth_source": "mujoco_contact_force"
+  },
+  "flight_qualified": false,
+  "hardware_qualified": false,
+  "impact_speed_mps": 0.030125378256531037,
+  "landing_contact_steps": 6551,
+  "mass_kg": 1.4,
+  "max_altitude_m": 1.5181098838523042,
+  "model": "/home/li/projects/s600-control-link/python/x5_mavlink/models/s600_quad.xml",
+  "mujoco_version": "3.8.1",
+  "offline_only": true,
+  "peak_contact_force_n": 18.31491523402191,
+  "phase_events": [
+    {
+      "time_s": 1.15,
+      "timestamp_ns": 2150000000,
+      "type": "ARMED"
+    },
+    {
+      "time_s": 16.25,
+      "timestamp_ns": 17250000000,
+      "type": "TOUCHDOWN_CANDIDATE"
+    },
+    {
+      "time_s": 16.6,
+      "timestamp_ns": 17600000000,
+      "type": "FC_ON_GROUND"
+    },
+    {
+      "time_s": 18.0,
+      "timestamp_ns": 19000000000,
+      "type": "DISARM_READY"
+    }
+  ],
+  "phase_stats": {
+    "duplicates": 0,
+    "lost": 0,
+    "malformed": 0,
+    "out_of_order": 0,
+    "records": 3087,
+    "simulated_records": 3087,
+    "source_rejected": 0,
+    "unverified": 0,
+    "used": 3087
+  },
+  "phases": [
+    "DISARMED",
+    "ARMED_GROUND",
+    "CLIMB",
+    "HOVER",
+    "AIRBORNE_TRANSITION",
+    "DESCENT",
+    "LANDING",
+    "LANDED"
+  ],
+  "physical_output": false,
+  "records": 3087,
+  "simulated": true,
+  "source": "mujoco",
+  "stable_landed": {
+    "continuous_contact_s": 1.0000000000002451,
+    "monotonic_ns": 17450000000,
+    "time_s": 16.44999999999712,
+    "truth_source": "mujoco_contact_and_velocity",
+    "vertical_speed_z_mps": -3.627640406610623e-17
+  },
+  "steps": 22000,
+  "telemetry_delay_s": 0.15,
+  "timestep_s": 0.001,
+  "uncalibrated": true,
+  "validation_passed": true
+}

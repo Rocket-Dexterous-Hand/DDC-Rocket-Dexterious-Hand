@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "offline_only": true,
+  "offline_qualified": true,
+  "simulated": true,
+  "hardware_qualified": false,
+  "flight_qualified": false,
+  "bench_safety_qualified": false,
+  "cycles": 1,
+  "records": 1430,
+  "metrics": {
+    "CLIMB": {
+      "p95_abs_error_s": 0.40000000000000036,
+      "max_abs_error_s": 0.40000000000000036,
+      "samples": 1
+    },
+    "HOVER": {
+      "p95_abs_error_s": 0.40000000000000036,
+      "max_abs_error_s": 0.40000000000000036,
+      "samples": 1
+    },
+    "DESCENT": {
+      "p95_abs_error_s": 0.40000000000000036,
+      "max_abs_error_s": 0.40000000000000036,
+      "samples": 1
+    },
+    "LANDING": {
+      "p95_abs_error_s": 0.6999999999999993,
+      "max_abs_error_s": 0.6999999999999993,
+      "samples": 1
+    },
+    "LANDED": {
+      "p95_abs_error_s": 0.3999999999999986,
+      "max_abs_error_s": 0.3999999999999986,
+      "samples": 1
+    },
+    "DISARMED": {
+      "p95_abs_error_s": 0.0,
+      "max_abs_error_s": 0.0,
+      "samples": 1
+    },
+    "TOUCHDOWN_CANDIDATE": {
+      "p95_abs_error_s": 0.75,
+      "max_abs_error_s": 0.75,
+      "samples": 1
+    },
+    "DISARM_READY": {
+      "p95_abs_error_s": 0.0,
+      "max_abs_error_s": 0.0,
+      "samples": 1
+    }
+  },
+  "failures": [],
+  "source_analysis": "generated/flight-phase/analysis.json"
+}

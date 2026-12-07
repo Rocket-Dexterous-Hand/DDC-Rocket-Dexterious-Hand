@@ -1,0 +1,37 @@
+[Unit]
+Description=X5 resilient MAVLink serial bridge
+BindsTo=dev-ttyS1.device
+After=dev-ttyS1.device
+After=network.target
+StartLimitIntervalSec=0
+StartLimitBurst=0
+
+[Service]
+Type=simple
+User=x5dev
+Group=x5dev
+SupplementaryGroups=dialout
+WorkingDirectory=/opt/x5-control-link
+Environment=PYTHONPATH=/opt/x5-control-link/python:/opt/x5-control-link/.deps/python
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStartPre=/bin/sh -c 'if fuser /dev/ttyS1; then exit 1; else exit 0; fi'
+ExecStart=/usr/bin/python3 /opt/x5-control-link/scripts/x5_mavlink.py bridge --port /dev/ttyS1 --baud 921600 --udp-host 127.0.0.1 --udp-port 15000 --record /opt/x5-control-link/generated/fc.jsonl --shm-name x5_fc_latest
+Restart=always
+RestartSec=2
+WatchdogSec=20
+TimeoutStopSec=10
+KillMode=control-group
+RuntimeDirectory=x5-fc-bridge
+RuntimeDirectoryPreserve=yes
+NoNewPrivileges=true
+LockPersonality=true
+RestrictSUIDSGID=true
+ProtectSystem=full
+ReadWritePaths=/opt/x5-control-link/generated /run/lock /dev/shm /run/x5-fc-bridge /tmp/x5-fc-serial.lock
+LimitNOFILE=1024
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=x5-fc-bridge
+
+[Install]
+WantedBy=multi-user.target

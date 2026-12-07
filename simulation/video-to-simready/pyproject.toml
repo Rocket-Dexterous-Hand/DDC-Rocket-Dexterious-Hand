@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simready-pipeline"
+dynamic = ["version"]
+description = "Core video-to-USD pipeline with independent validation and isolated Isaac Sim workers"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = []
+
+[project.optional-dependencies]
+simulation = ["numpy>=1.24", "scipy>=1.10", "Pillow>=9.1", "opencv-python-headless>=4.8"]
+aholo = ["requests>=2.31"]
+benchmark = ["numpy>=1.24", "scipy>=1.10", "Pillow>=9.1"]
+ingest = ["numpy>=1.24", "Pillow>=9.1"]
+physical-assets = ["numpy>=1.24", "scipy>=1.10", "Pillow>=9.1", "usd-core>=26.8"]
+segmentation = ["torch>=2.6", "transformers>=4.51,<5", "safetensors>=0.4.3", "numpy>=1.24", "Pillow>=9.1", "scipy>=1.10"]
+visual-features = ["torch>=2.6", "open-clip-torch>=2.24", "numpy>=1.24", "Pillow>=9.1"]
+test = ["pytest>=7", "numpy>=1.24", "scipy>=1.10", "Pillow>=9.1", "scikit-image>=0.20", "opencv-python-headless>=4.8", "requests>=2.31", "matplotlib>=3.5"]
+dev = ["build>=1", "ruff==0.17.4"]
+
+[project.scripts]
+simready = "simready.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["simready*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "simready.__version__"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "real_model: tests requiring real model weights (SAM/Grounding DINO/NeRF2Physics); skipped by default",
+    "gpu: tests requiring GPU/Isaac Sim; skipped by default",
+]
+
+[tool.ruff]
+target-version = "py310"
+# Build output at the repository root must not change import classification.
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "N", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["simready", "tests", "examples", "scripts"]
