@@ -1,0 +1,47 @@
+<!-- Uncalibrated offline vertical model; hardware_qualified=false.
+     This is not a parameter-identified S600 and has no hardware output path. -->
+<mujoco model="uncalibrated_s600_vertical_landing">
+  <compiler angle="radian" coordinate="local"/>
+  <option timestep="0.001" gravity="0 0 -9.81" integrator="implicitfast"/>
+  <size njmax="64" nconmax="64"/>
+
+  <default>
+    <geom contype="0" conaffinity="0" rgba="0.25 0.45 0.75 1"/>
+  </default>
+
+  <worldbody>
+    <geom name="ground" type="plane" size="4 4 0.1" contype="1" conaffinity="1"
+          condim="1" friction="1 0.01 0.01" solref="0.015 1"
+          solimp="0.9 0.99 0.001" rgba="0.35 0.35 0.35 1"/>
+    <body name="s600_quad" pos="0 0 0.225">
+      <joint name="vertical_slide" type="slide" axis="0 0 1" damping="0.05"/>
+      <inertial pos="0 0 0" mass="1.4" diaginertia="0.03 0.03 0.05"/>
+      <geom name="frame" type="box" size="0.22 0.16 0.035"/>
+      <geom name="leg_fl" type="capsule" fromto="0.16 0.12 -0.03 0.16 0.12 -0.20" size="0.008"/>
+      <geom name="leg_fr" type="capsule" fromto="0.16 -0.12 -0.03 0.16 -0.12 -0.20" size="0.008"/>
+      <geom name="leg_rl" type="capsule" fromto="-0.16 0.12 -0.03 -0.16 0.12 -0.20" size="0.008"/>
+      <geom name="leg_rr" type="capsule" fromto="-0.16 -0.12 -0.03 -0.16 -0.12 -0.20" size="0.008"/>
+      <geom name="foot_fl" type="sphere" pos="0.16 0.12 -0.20" size="0.025"
+            contype="1" conaffinity="1" condim="1" friction="1 0.01 0.01"
+            solref="0.015 1" solimp="0.9 0.99 0.001" rgba="0.1 0.1 0.1 1"/>
+      <geom name="foot_fr" type="sphere" pos="0.16 -0.12 -0.20" size="0.025"
+            contype="1" conaffinity="1" condim="1" friction="1 0.01 0.01"
+            solref="0.015 1" solimp="0.9 0.99 0.001" rgba="0.1 0.1 0.1 1"/>
+      <geom name="foot_rl" type="sphere" pos="-0.16 0.12 -0.20" size="0.025"
+            contype="1" conaffinity="1" condim="1" friction="1 0.01 0.01"
+            solref="0.015 1" solimp="0.9 0.99 0.001" rgba="0.1 0.1 0.1 1"/>
+      <geom name="foot_rr" type="sphere" pos="-0.16 -0.12 -0.20" size="0.025"
+            contype="1" conaffinity="1" condim="1" friction="1 0.01 0.01"
+            solref="0.015 1" solimp="0.9 0.99 0.001" rgba="0.1 0.1 0.1 1"/>
+      <geom name="rotor_fl" type="cylinder" pos="0.24 0.18 0.04" size="0.09 0.006" rgba="0.8 0.5 0.1 0.7"/>
+      <geom name="rotor_fr" type="cylinder" pos="0.24 -0.18 0.04" size="0.09 0.006" rgba="0.8 0.5 0.1 0.7"/>
+      <geom name="rotor_rl" type="cylinder" pos="-0.24 0.18 0.04" size="0.09 0.006" rgba="0.8 0.5 0.1 0.7"/>
+      <geom name="rotor_rr" type="cylinder" pos="-0.24 -0.18 0.04" size="0.09 0.006" rgba="0.8 0.5 0.1 0.7"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <general name="collective_thrust_n" joint="vertical_slide" gear="1"
+             ctrllimited="true" ctrlrange="0 35"/>
+  </actuator>
+</mujoco>
