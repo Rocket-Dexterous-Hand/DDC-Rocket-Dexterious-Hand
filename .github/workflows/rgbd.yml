@@ -1,0 +1,50 @@
+name: RGB-D validation and delivery
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - run: python -m pip install -r requirements-ci.txt
+      - run: python -m compileall -q rgbd_odometry.py rgbd_detect.py motion_gate.py rsi_loop.py depth_gate_bench.py
+      - run: python rsi_loop.py --report rsi-report.json
+      - run: python hover_preflight.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rsi-report-${{ matrix.os }}
+          path: rsi-report.json
+          if-no-files-found: error
+
+  package:
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          zip -r rgbd-offline.zip README.md requirements-ci.txt rgbd_odometry.py motion_gate.py rgbd_detect.py depth_gate_bench.py rsi_loop.py synthetic synthetic-poses-gated.csv
+          sha256sum rgbd-offline.zip > rgbd-offline.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rgbd-offline-${{ github.ref_name }}
+          path: |
+            rgbd-offline.zip
+            rgbd-offline.zip.sha256
+          if-no-files-found: error
